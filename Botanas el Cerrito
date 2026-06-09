@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botanas El Cerrito - Menú Digital</title>
+    <style>
+        /* CONFIGURACIÓN GENERAL Y COLORES OFICIALES */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #FBF9F1; /* Crema de Fondo */
+            color: #333333;
+            padding-bottom: 90px; /* Espacio para el botón flotante inferior */
+        }
+
+        /* CONTENEDOR MÓVIL */
+        .app-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background-color: #FBF9F1;
+            min-height: 100vh;
+            box-shadow: 0 0 20px rgba(0,0,0,0.05);
+        }
+
+        /* CABECERA (LOGO + ESLOGAN) */
+        .brand-header {
+            background-color: #D61F69; /* Magenta Principal */
+            text-align: center;
+            padding: 35px 15px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* CONTENEDOR PARA TU LOGO ORIGINAL */
+        .logo-placeholder {
+            width: 140px;
+            height: 140px;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            margin: 0 auto 15px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 4px solid #E4B532; /* Oro */
+            overflow: hidden;
+        }
+
+        .logo-placeholder img {
+            width: 95%;
+            height: 95%;
+            object-fit: contain;
+        }
+
+        .brand-header h1 {
+            color: #FFFFFF;
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 0px #B92025; /* Rojo Salsas */
+            margin-bottom: 5px;
+        }
+
+        .brand-header p {
+            color: #E4B532; /* Oro */
+            font-size: 14px;
+            font-style: italic;
+            font-weight: bold;
+        }
+
+        /* CATEGORÍAS DEL MENÚ */
+        .category-block {
+            padding: 0 15px;
+            margin-top: 30px;
+        }
+
+        .category-title {
+            color: #3BB143; /* Verde Lima */
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            border-left: 5px solid #D61F69; /* Magenta */
+            padding-left: 10px;
+            text-transform: uppercase;
+        }
+
+        /* TARJETAS DE PRODUCTOS */
+        .product-card {
+            background-color: #FFFFFF;
+            border-radius: 18px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+
+        .product-info {
+            flex: 1;
+            padding-right: 15px;
+        }
+
+        .product-name {
+            font-size: 16px;
+            font-weight: bold;
+            color: #222222;
+            margin-bottom: 5px;
+        }
+
+        .product-description {
+            font-size: 13px;
+            color: #666666;
+            line-height: 1.4;
+        }
+
+        .product-meta {
+            text-align: right;
+            min-width: 90px;
+        }
+
+        .product-price {
+            font-size: 18px;
+            font-weight: 900;
+            color: #B92025; /* Rojo Salsas */
+            margin-bottom: 8px;
+        }
+
+        /* BOTÓN INDIVIDUAL DE PEDIDO */
+        .btn-order {
+            background-color: #3BB143; /* Verde Lima */
+            color: #FFFFFF;
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* SECCIÓN ESPECIAL PARA DULCES (GRID DOBLE) */
+        .candy-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            padding: 0 15px;
+        }
+
+        .candy-card {
+            background-color: #FFFFFF;
+            border-radius: 15px;
+            padding: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+            text-align: center;
+            border-bottom: 4px solid #E4B532; /* Detalles en Oro */
+        }
+
+        .candy-title {
+            font-size: 14px;
+            font-weight: bold;
+            color: #222222;
+            margin-bottom: 4px;
+        }
+
+        /* FOOTER DE LA PÁGINA */
+        .brand-footer {
+            text-align: center;
+            padding: 40px 15px;
+            background-color: #FFFFFF;
+            margin-top: 40px;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+        }
+
+        .brand-footer p {
+            font-size: 13px;
+            color: #888888;
+            line-height: 1.6;
+        }
+
+        /* BOTÓN FLOTANTE PRINCIPAL (WHATSAPP CALL TO ACTION) */
+        .whatsapp-sticky-btn {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #25D366; /* Verde Oficial de WhatsApp */
+            color: #FFFFFF;
+            width: 85%;
+            max-width: 420px;
+            padding: 14px;
+            border-radius: 30px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+            text-decoration: none;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.35);
+            z-index: 999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+
+        <div class="brand-header">
+            <div class="logo-placeholder">
+                <img src="LOGO.png" alt="Botanas El Cerrito Logo">
+            </div>
+            <h1>BOTANAS EL CERRITO</h1>
+            <p>✨ Antojo Real, Sabor Local ✨</p>
+        </div>
+
+        <div class="category-block">
+            <div class="category-title">🔥 Antojos Calientes</div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-name">Hot Dog Clásico (Jocho)</div>
+                    <div class="product-description">Con todos sus aderezos, jitomate, cebolla y el toque crujiente especial de la casa.</div>
+                </div>
+                <div class="product-meta">
+                    <div class="product-price">$35.00</div>
+                    <a href="https://wa.me/5211234567890?text=Hola!%20Me%20gustaría%20ordenar%20un%20Hot%20Dog%20Clásico" target="_blank" class="btn-order">Pedir</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-name">Salchipulpos</div>
+                    <div class="product-description">Divertidas salchichas fritas en forma de pulpo acompañadas de papas sazonadas.</div>
+                </div>
+                <div class="product-meta">
+                    <div class="product-price">$40.00</div>
+                    <a href="https://wa.me/5211234567890?text=Hola!%20Me%20gustaría%20ordenar%20unos%20Salchipulpos" target="_blank" class="btn-order">Pedir</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-name">Popis</div>
+                    <div class="product-description">Bocadillos dorados y calientitos, el snack ideal para compartir.</div>
+                </div>
+                <div class="product-meta">
+                    <div class="product-price">$30.00</div>
+                    <a href="https://wa.me/5211234567890?text=Hola!%20Me%20gustaría%20ordenar%20unos%20Popis" target="_blank" class="btn-order">Pedir</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-name">Esquites Preparados</div>
+                    <div class="product-description">Elote tierno desgranado en vaso, preparado con mayonesa, queso, limón y chile.</div>
+                </div>
+                <div class="product-meta">
+                    <div class="product-price">$35.00</div>
+                    <a href="https://wa.me/5211234567890?text=Hola!%20Me%20gustaría%20ordenar%20un%20vaso%20de%20Esquites" target="_blank" class="btn-order">Pedir</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-name">Tostielotes</div>
+                    <div class="product-description">Base de Tostitos crujientes cubiertos con esquite calientito, crema y queso rallado.</div>
+                </div>
+                <div class="product-meta">
+                    <div class="product-price">$45.00</div>
+                    <a href="https://wa.me/5211234567890?text=Hola!%20Me%20gustaría%20ordenar%20unos%20Tostielotes" target="_blank" class="btn-order">Pedir</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-block">
+            <div class="category-title">🌶️ Crujientes y Botanas</div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-name">Tostilocos Mix</div>
+                    <div class="product-description">Preparados con jícama, pepino, cacahuates japoneses, rielitos, chamoy, salsa y limón.</div>
+                </div>
+                <div class="product-meta">
+                    <div class="product-price">$45.00</div>
+                    <a href="https://wa.me/5211234567890?text=Hola!%20Me%20gustaría%20ordenar%20unos%20Tostilocos" target="_blank" class="btn-order">Pedir</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-name">Duritos Preparados</div>
+                    <div class="product-description">Chicharrón de harina grande con repollo fresco, jitomate, crema, salsa y cueritos opcionales.</div>
+                </div>
+                <div class="product-meta">
+                    <div class="product-price">$30.00</div>
+                    <a href="https://wa.me/5211234567890?text=Hola!%20Me%20gustaría%20ordenar%20un%20Durito%20Preparado" target="_blank" class="btn-order">Pedir</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-info">
+                    <div class="product-name">Salchichas a la Diabla</div>
+                    <div class="product-description">Bocadillos de salchicha cóctel bañados en nuestra salsa especial ultra picosa.</div>
+                </div>
+                <div class="product-meta">
+                    <div class="product-price">$40.00</div>
+                    <a href="https://wa.me/5211234567890?text=Hola!%20Me%20gustaría%20ordenar%20Salchichas%20a%20la%20Diabla" target="_blank" class="btn-order">Pedir</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="category-block" style="margin-bottom: 15px;">
+            <div class="category-title">🍭 El Rincón de los Dulces</div>
+        </div>
+
+        <div class="candy-grid">
+            <div class="candy-card">
+                <div class="candy-title">Paletas y Chocolates</div>
+                <div class="product-description">Tus marcas favoritas.</div>
+            </div>
+            <div class="candy-card">
+                <div class="candy-title">Cachetadas y Barquitos</div>
+                <div class="product-description">Tamarindos tradicionales.</div>
+            </div>
+            <div class="candy-card">
+                <div class="candy-title">Caritas y Lucas</div>
+                <div class="product-description">Polvitos aciditos y chamoy.</div>
+            </div>
+            <div class="candy-card">
+                <div class="candy-title">Skittles & Skwinkles</div>
+                <div class="product-description">Tiras rellenas y gomitas.</div>
+            </div>
+        </div>
+
+        <div class="brand-footer">
+            <p><strong>Botanas El Cerrito</strong><br> Talpa de Allende, Jalisco.</p>
+            <p style="margin-top: 10px; font-size: 11px;">Diseño de Identidad Visual - Sistema Informativo de Negocios 2026.</p>
+        </div>
+
+    </div>
+
+    <a href="https://wa.me/5211234567890?text=Hola!%20Me%20gustaría%20hacer%20un%20pedido%20de%20botanas" class="whatsapp-sticky-btn" target="_blank">
+        📲 ¡Ordena ya por WhatsApp!
+    </a>
+
+</body>
+</html>
